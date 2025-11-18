@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>POKO — Watson Chatbot</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#6ee7b7}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071029 0%, #071627 60%);color:#e6eef6;display:flex;align-items:center;justify-content:center}
+    .container{width:min(980px,94%);max-width:980px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6);} 
+    h1{margin:0 0 6px;font-size:28px;letter-spacing:0.2px}
+    p{margin:0 0 18px;color:var(--muted)}
+    .note{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:10px;margin-top:18px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--accent);cursor:pointer}
+    .btn.secondary{color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media (max-width:520px){h1{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>POKO — Watson Assistant</h1>
+    <p>Embedded IBM Watson Assistant chat for POKO. The widget will load automatically using your integration credentials.</p>
+
+    <div class="note">
+      If the chat doesn't appear, check your integrationID, region, and serviceInstanceID — or open the Console to validate your Watson Assistant configuration.
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="openChat()">Open Chat</button>
+      <button class="btn secondary" onclick="location.reload()">Reload Widget</button>
+    </div>
+
+    <footer>Tip: Keep this file on a secure host (HTTPS) and allow third-party scripts for the widget to load correctly.</footer>
+  </main>
+
+  <script>
+    function openChat(){
+      if(window.WatsonAssistantChat && window.WatsonAssistantChat.open){
+        try{ window.WatsonAssistantChat.open(); }catch(e){ console.warn('Could not open Watson chat:',e); }
+      } else {
+        console.info('Widget not loaded yet — it will open automatically once loaded.');
+      }
+    }
+  </script>
+
+  <script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "a9941f44-d276-4de0-98e2-d1cca25d7a7b", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "a75f001c-43a4-4294-b92c-c2faf7621d60", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+  </script>
+</body>
+</html>
